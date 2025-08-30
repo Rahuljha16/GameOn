@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register & Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-blue-50 to-purple-50 min-h-screen flex flex-col">
+
+  <!-- Main content -->
+  <main class="flex-1 flex flex-col justify-center px-6">
+    <div class="max-w-6xl w-full mx-auto bg-white shadow-xl rounded-2xl flex overflow-hidden">
+      
+      <!-- Create account -->
+      <div class="w-1/2 p-10 border-r border-gray-200">
+        <h3 class="text-3xl font-bold mb-2">Welcome to 
+          <span class="text-blue-600">GameOn</span>
+        </h3>
+        <h4 class="text-lg mb-6 text-gray-500">Create your account</h4>
+
+        <form action="/users/register" method="post" class="space-y-4">
+          <input class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-400" type="text" placeholder="Full Name" name="fullname">
+          <input class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-400" type="email" placeholder="Email" name="email">
+          <input class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-400" type="password" placeholder="Password" name="password">
+          <button class="w-full py-3 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600 transition">Create My Account</button>
+        </form>
+      </div>
+
+      <!-- Login -->
+      <div class="w-1/2 p-10 flex flex-col justify-center">
+        <h4 class="text-2xl font-semibold mb-6">Login to your account</h4>
+
+        <form action="/users/login" method="post" class="space-y-4">
+          <input class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-400" type="email" placeholder="Email" name="email">
+          <input class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-400" type="password" placeholder="Password" name="password">
+          <button class="w-full py-3 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 transition">Login</button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <%- include("partials/footer") %>
+
+</body>
+</html>

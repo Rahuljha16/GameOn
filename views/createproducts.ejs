@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Product</title>
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f7fa;
+        color: #333;
+        display: flex;
+        height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 220px;
+        background: #1f2937;
+        color: #f9fafb;
+        padding: 30px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .sidebar h2 {
+        font-size: 24px;
+        font-weight: 700;
+    }
+    .sidebar a {
+        text-decoration: none;
+        color: #cbd5e1;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+    .sidebar a:hover {
+        color: #3b82f6;
+        font-weight: 600;
+    }
+
+    /* Main content */
+    .main {
+        flex: 1;
+        padding: 40px;
+        overflow-y: auto;
+    }
+    .main h2 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #1f2937;
+    }
+
+    /* Alerts */
+    .alert {
+        padding: 12px 16px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-align: center;
+    }
+    .alert-success { background: #22c55e; color: white; }
+    .alert-error { background: #ef4444; color: white; }
+
+    /* Form */
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        max-width: 500px;
+    }
+    input, select {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+    }
+    input[type="submit"] {
+        background: #3b82f6;
+        color: white;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    input[type="submit"]:hover {
+        background: #2563eb;
+    }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="/owners/createproducts">Create Product</a>
+    <a href="/shop">All Products</a>
+    <a href="#">Orders</a>
+    <a href="#">Users</a>
+    <a href="#">Settings</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+    <h2>Create New Product</h2>
+
+    <% if (typeof success !== 'undefined' && success.length > 0) { %>
+        <div class="alert alert-success"><%= success %></div>
+    <% } %>
+
+    <% if (typeof error !== 'undefined' && error.length > 0) { %>
+        <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form action="/owners/createproducts" method="POST" enctype="multipart/form-data">
+        <input type="text" name="name" placeholder="Product Name" required>
+        <input type="number" name="price" placeholder="Price" required>
+        <input type="number" name="discount" placeholder="Discount (%)" value="0">
+        <input type="text" name="bgcolor" placeholder="Background Color (#hex)">
+        <input type="text" name="panelcolor" placeholder="Panel Color (#hex)">
+        <input type="text" name="textcolor" placeholder="Text Color (#hex)">
+        <input type="file" name="image" required>
+        <input type="submit" value="Create Product">
+    </form>
+</div>
+
+</body>
+</html>
